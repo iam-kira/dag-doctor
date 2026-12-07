@@ -1,0 +1,38 @@
+{
+  "runs": [
+    {
+      "dag_id": "ingest_cold_chain",
+      "run_id": "2026-12-06T02:00:00",
+      "state": "failed",
+      "tasks": [
+        {"task_id": "extract_readings", "state": "success", "log": "Extracted 412k rows (ok)"},
+        {"task_id": "load_iceberg", "state": "failed", "log": "java.lang.OutOfMemoryError: Java heap space\n  at org.apache.iceberg.io...\nContainer killed on request. Exit code 137"}
+      ]
+    },
+    {
+      "dag_id": "dbt_marts",
+      "run_id": "2026-12-06T03:00:00",
+      "state": "failed",
+      "tasks": [
+        {"task_id": "dbt_run", "state": "success", "log": "Completed successfully: 24 models"},
+        {"task_id": "dbt_test", "state": "failed", "log": "Failure in test not_null_orders_customer_id (models/marts/orders.sql)\nGot 3 results, expected 0.\ndbt test failed."}
+      ]
+    },
+    {
+      "dag_id": "sync_registry",
+      "run_id": "2026-12-06T04:00:00",
+      "state": "failed",
+      "tasks": [
+        {"task_id": "pull_api", "state": "failed", "log": "requests.exceptions.ConnectionError: could not connect: Connection refused to registry:8080"}
+      ]
+    },
+    {
+      "dag_id": "score_breaches",
+      "run_id": "2026-12-06T05:00:00",
+      "state": "failed",
+      "tasks": [
+        {"task_id": "load_model", "state": "failed", "log": "Traceback (most recent call last):\nModuleNotFoundError: No module named 'sklearn'"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"log": "java.lang.OutOfMemoryError: Java heap space. Container killed. Exit code 137", "expected": "oom"}
+{"log": "ModuleNotFoundError: No module named 'numpy'", "expected": "missing_dependency"}
+{"log": "psycopg2.OperationalError: could not connect to server: Connection refused", "expected": "connection"}
+{"log": "botocore.exceptions.ClientError: An error occurred (403) Access Denied", "expected": "permission"}
+{"log": "dbt test failed: not_null_orders_id returned 5 rows, expected 0", "expected": "data_quality"}
+{"log": "airflow.exceptions.AirflowTaskTimeout: DagRun timeout exceeded", "expected": "timeout"}
